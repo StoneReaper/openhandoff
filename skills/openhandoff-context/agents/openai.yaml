@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenHandoff Context"
+  short_description: "Capture and pack agent context safely"
+  default_prompt: "Use $openhandoff-context to prepare a focused handoff for the next coding agent."

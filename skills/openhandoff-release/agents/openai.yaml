@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenHandoff Release"
+  short_description: "Prepare trustworthy open-source releases"
+  default_prompt: "Use $openhandoff-release to prepare the next safe release of this project."

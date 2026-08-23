@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenHandoff Privacy"
+  short_description: "Audit handoffs for secrets and private data"
+  default_prompt: "Use $openhandoff-privacy to audit this handoff before it is committed or shared."

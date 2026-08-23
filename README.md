@@ -15,6 +15,16 @@ The first MVP is deliberately boring and inspectable: no cloud account, no hidde
 
 OpenHandoff is designed for public repositories and team handoffs: files are plain text, the MCP server is dependency-free, and secret-shaped values are redacted before persistence.
 
+## Skill pack
+
+The repository includes three portable skills under [`skills/`](skills/):
+
+- `openhandoff-context` — capture, recover, and pack context between agents.
+- `openhandoff-privacy` — audit handoffs and transcripts before sharing them.
+- `openhandoff-release` — prepare tested, documented, reproducible releases.
+
+Copy a skill directory into your Codex skills directory, or install it with the Codex skill installer using this GitHub repository. The skills are deliberately narrow so they can be used independently.
+
 ## Quick start
 
 ```bash
