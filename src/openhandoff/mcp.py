@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from .core import load_context, search_context, write_checkpoint
+from .core import load_context, pack_context, search_context, write_checkpoint
 
 
 TOOLS = [
@@ -38,6 +38,19 @@ TOOLS = [
             "properties": {"path": {"type": "string", "default": ".context"}, "query": {"type": "string"}},
         },
     },
+    {
+        "name": "pack_context",
+        "description": "Build a compact, task-focused context slice for the next agent.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["task"],
+            "properties": {
+                "path": {"type": "string", "default": ".context"},
+                "task": {"type": "string"},
+                "maxChars": {"type": "integer", "default": 6000},
+            },
+        },
+    },
 ]
 
 
@@ -47,7 +60,7 @@ def _result(text: str) -> dict:
 
 def handle(message: dict) -> dict | None:
     request_id = message.get("id")
-    method = message.get("method")
+    method = message.get("method", "")
     if request_id is None and method.startswith("notifications/"):
         return None
     if method == "initialize":
@@ -79,6 +92,8 @@ def handle(message: dict) -> dict | None:
                 result = _result(f"Saved {path}")
             elif name == "search_handoff":
                 result = _result("\n".join(search_context(root, args["query"])) or "No matches.")
+            elif name == "pack_context":
+                result = _result(json.dumps(pack_context(root, args["task"], args.get("maxChars", 6000)), ensure_ascii=False, indent=2))
             else:
                 raise ValueError(f"Unknown tool: {name}")
         except (KeyError, FileNotFoundError, ValueError) as error:

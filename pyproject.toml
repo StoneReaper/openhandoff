@@ -14,6 +14,7 @@ authors = [{name = "OpenHandoff contributors"}]
 [project.scripts]
 openhandoff = "openhandoff.cli:main"
 openhandoff-mcp = "openhandoff.mcp:main"
+openhandoff-hook = "openhandoff.hooks:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -24,9 +24,15 @@ openhandoff capture .context \
 openhandoff show .context
 ```
 
+Build a compact context slice for a specific task. Matching decisions, TODOs, and note lines are kept first, then the result is trimmed deterministically to the requested budget:
+
+```bash
+openhandoff pack .context --task "MCP adapter" --max-chars 4000
+```
+
 ## MCP server
 
-The dependency-free MCP server exposes `load_handoff`, `save_checkpoint`, and `search_handoff` over stdio:
+The dependency-free MCP server exposes `load_handoff`, `save_checkpoint`, `search_handoff`, and `pack_context` over stdio:
 
 ```bash
 openhandoff-mcp
@@ -55,6 +61,33 @@ Example Claude Desktop configuration:
 }
 ```
 
+## Capture agent events
+
+`openhandoff-hook` accepts a JSON event (or plain text) on stdin, redacts credential-shaped values, and appends the result to `.context/events.jsonl`:
+
+```bash
+printf '%s\n' '{"type":"agent_message","message":"finished"}' \
+  | openhandoff-hook --path .context
+```
+
+Codex can send its `notify` payload directly to the hook. Add this to your Codex configuration (the command receives the JSON payload on stdin):
+
+```toml
+notify = ["openhandoff-hook", "--path", ".context"]
+```
+
+For Claude Code, wire the same executable into the command hook in your settings. The exact settings file can vary by Claude Code version; this is an illustrative example:
+
+```json
+{
+  "hooks": {
+    "afterTurn": [
+      {"command": "openhandoff-hook --path .context"}
+    ]
+  }
+}
+```
+
 ## Import a transcript
 
 Codex and Claude Code JSONL event streams can be imported into the same format:
@@ -65,7 +98,6 @@ openhandoff import-transcript ./rollout.jsonl .context --title "Project handoff"
 
 ## Roadmap
 
-1. Adapters for Codex/Claude/Cursor transcript formats.
-2. Task-specific context packing with file and commit citations.
-3. MCP server: `load_handoff`, `save_checkpoint`, `search_decisions`.
-4. Obsidian and GitHub sync with secret scanning and review gates.
+1. Cursor and Windsurf transcript adapters.
+2. File and commit citations in task-specific context packs.
+3. Obsidian and GitHub sync with secret scanning and review gates.
