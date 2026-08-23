@@ -116,5 +116,7 @@ openhandoff import-transcript ./rollout.jsonl .context --title "Project handoff"
 - Security reporting: see [SECURITY.md](SECURITY.md).
 - Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md).
 - Release notes: see [CHANGELOG.md](CHANGELOG.md).
+- Architecture: see [docs/architecture.md](docs/architecture.md).
+- Release process: see [docs/releasing.md](docs/releasing.md).
 
 The project is early-stage and welcomes real-world feedback, integrations, and documentation improvements. Please do not commit chat transcripts, credentials, or private Obsidian data.
