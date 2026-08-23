@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openhandoff"
+version = "0.1.0"
+description = "Portable, redacted context handoffs between AI coding agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "OpenHandoff contributors"}]
+
+[project.scripts]
+openhandoff = "openhandoff.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
