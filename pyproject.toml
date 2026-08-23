@@ -10,6 +10,25 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "OpenHandoff contributors"}]
+keywords = ["ai", "agents", "context", "handoff", "mcp", "coding"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: Software Development :: Version Control",
+]
+
+[project.urls]
+Homepage = "https://github.com/StoneReaper/openhandoff"
+Repository = "https://github.com/StoneReaper/openhandoff"
+Issues = "https://github.com/StoneReaper/openhandoff/issues"
+Changelog = "https://github.com/StoneReaper/openhandoff/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
 
 [project.scripts]
 openhandoff = "openhandoff.cli:main"

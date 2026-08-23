@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "OpenHandoff"
+message: "If OpenHandoff helps your work, please cite the repository."
+type: software
+authors:
+  - family-names: "OpenHandoff contributors"
+repository-code: "https://github.com/StoneReaper/openhandoff"
+license: MIT
+version: 0.1.0
+date-released: 2026-08-23

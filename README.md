@@ -2,12 +2,18 @@
 
 Portable, local-first context handoffs between AI coding agents.
 
+[![CI](https://github.com/StoneReaper/openhandoff/actions/workflows/ci.yml/badge.svg)](https://github.com/StoneReaper/openhandoff/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+
 OpenHandoff keeps the durable project truth in two small files:
 
 - `CONTEXT.md` for people and Obsidian;
 - `context.json` for agents, MCP adapters, and automation.
 
 The first MVP is deliberately boring and inspectable: no cloud account, no hidden database, and redaction happens before the handoff is written. Future adapters can read Codex, Claude Code, Cursor, and Windsurf transcripts without forcing a vendor-specific memory format.
+
+OpenHandoff is designed for public repositories and team handoffs: files are plain text, the MCP server is dependency-free, and secret-shaped values are redacted before persistence.
 
 ## Quick start
 
@@ -23,6 +29,8 @@ openhandoff capture .context \
   --notes "The next agent should run the test suite first."
 openhandoff show .context
 ```
+
+For a normal user install, use `pipx install openhandoff` after a release is published. Development dependencies and checks are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Build a compact context slice for a specific task. Matching decisions, TODOs, and note lines are kept first, then the result is trimmed deterministically to the requested budget:
 
@@ -101,3 +109,12 @@ openhandoff import-transcript ./rollout.jsonl .context --title "Project handoff"
 1. Cursor and Windsurf transcript adapters.
 2. File and commit citations in task-specific context packs.
 3. Obsidian and GitHub sync with secret scanning and review gates.
+
+## Project health
+
+- License: MIT; see [LICENSE](LICENSE).
+- Security reporting: see [SECURITY.md](SECURITY.md).
+- Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Release notes: see [CHANGELOG.md](CHANGELOG.md).
+
+The project is early-stage and welcomes real-world feedback, integrations, and documentation improvements. Please do not commit chat transcripts, credentials, or private Obsidian data.
