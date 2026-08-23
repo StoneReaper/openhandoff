@@ -61,3 +61,18 @@ def load_context(root: Path) -> dict:
     if not path.exists():
         raise FileNotFoundError(f"No handoff found at {path}")
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def search_context(root: Path, query: str) -> list[str]:
+    """Return matching lines from the human and machine handoff files."""
+    needle = query.casefold().strip()
+    if not needle:
+        return []
+    matches = []
+    for path in (root / "CONTEXT.md", root / "context.json"):
+        if not path.exists():
+            continue
+        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if needle in line.casefold():
+                matches.append(f"{path.name}:{line_number}: {line}")
+    return matches

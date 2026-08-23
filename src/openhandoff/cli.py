@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from .core import load_context, write_checkpoint
+from .transcripts import import_transcript
 
 
 def main() -> None:
@@ -24,6 +25,13 @@ def main() -> None:
     show = sub.add_parser("show", help="Print the machine-readable handoff")
     show.add_argument("path", nargs="?", default=".context")
 
+    transcript = sub.add_parser("import-transcript", help="Import a Codex or Claude Code JSONL transcript")
+    transcript.add_argument("file")
+    transcript.add_argument("path", nargs="?", default=".context")
+    transcript.add_argument("--title")
+
+    sub.add_parser("serve", help="Run the OpenHandoff MCP server over stdio")
+
     args = parser.parse_args()
     root = Path(args.path)
     if args.command == "init":
@@ -32,6 +40,13 @@ def main() -> None:
     elif args.command == "capture":
         path = write_checkpoint(root, title=args.title, decisions=args.decision, todos=args.todo, notes=args.notes)
         print(f"Captured {path}")
+    elif args.command == "import-transcript":
+        path = import_transcript(Path(args.file), root, args.title)
+        print(f"Imported {path}")
+    elif args.command == "serve":
+        from .mcp import serve
+
+        serve()
     else:
         import json
 

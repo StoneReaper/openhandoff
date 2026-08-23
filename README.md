@@ -24,6 +24,45 @@ openhandoff capture .context \
 openhandoff show .context
 ```
 
+## MCP server
+
+The dependency-free MCP server exposes `load_handoff`, `save_checkpoint`, and `search_handoff` over stdio:
+
+```bash
+openhandoff-mcp
+```
+
+For a local agent configuration, use the command `openhandoff-mcp` with no network access. The server only reads and writes the handoff path supplied by the agent.
+
+Example Codex configuration:
+
+```toml
+[mcp_servers.openhandoff]
+command = "openhandoff-mcp"
+args = []
+```
+
+Example Claude Desktop configuration:
+
+```json
+{
+  "mcpServers": {
+    "openhandoff": {
+      "command": "openhandoff-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+## Import a transcript
+
+Codex and Claude Code JSONL event streams can be imported into the same format:
+
+```bash
+openhandoff import-transcript ./rollout.jsonl .context --title "Project handoff"
+```
+
 ## Roadmap
 
 1. Adapters for Codex/Claude/Cursor transcript formats.
